@@ -16,6 +16,7 @@ interface ReminderRow {
   customerName: string;
   mobile: string;
   vehicleNumber: string;
+  vehicleName?: string;
   insurance?: ExpiryReminder;
   tax?: ExpiryReminder;
   puc?: ExpiryReminder;
@@ -67,7 +68,9 @@ function makeMessage(
           : "Customer"
       : row.customerName;
   const vehicle =
-    row.vehicleNumber || (isBengali ? "আপনার গাড়ি" : isHindi ? "आपका वाहन" : "your vehicle");
+    row.vehicleName ||
+    row.vehicleNumber ||
+    (isBengali ? "আপনার গাড়ি" : isHindi ? "आपका वाहन" : "your vehicle");
   const expiry =
     isBengali || isHindi
       ? new Intl.DateTimeFormat(isHindi ? "hi-IN" : "bn-BD", {
@@ -188,6 +191,9 @@ function reminderRows(items: ExpiryReminder[]) {
       };
       grouped.set(key, row);
     }
+    if (reminder.type === "insurance" && reminder.vehicleName) {
+      row.vehicleName = reminder.vehicleName;
+    }
     const current = row[reminder.type];
     if (!current || reminder.daysLeft < current.daysLeft) {
       row[reminder.type] = reminder;
@@ -305,7 +311,18 @@ export default function RemindersPage() {
                     <td className="px-4 py-3">{index + 1}</td>
                     <td className="px-4 py-3 font-medium">{row.customerName}</td>
                     <td className="px-4 py-3">{row.mobile || "—"}</td>
-                    <td className="px-4 py-3">{row.vehicleNumber || "—"}</td>
+                    <td className="px-4 py-3">
+                      {row.vehicleName ? (
+                        <>
+                          <span className="block">{row.vehicleName}</span>
+                          <span className="text-xs text-muted-foreground">
+                            {row.vehicleNumber || "—"}
+                          </span>
+                        </>
+                      ) : (
+                        row.vehicleNumber || "—"
+                      )}
+                    </td>
                     {enabledTypes.map((type) => (
                       <td key={type} className="px-4 py-3">
                         <DaysLeftCell

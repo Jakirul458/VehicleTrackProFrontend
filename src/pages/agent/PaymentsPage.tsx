@@ -106,6 +106,7 @@ function getColumns(showAgent: boolean): Column<PaymentRecord>[] {
       render: (row) => (
         <div className="min-w-36">
           <p className="font-medium">{row.customerName || "—"}</p>
+          {row.vehicleName && <p className="text-xs text-muted-foreground">{row.vehicleName}</p>}
           <p className="text-xs text-muted-foreground">{row.vehicleNumber || "—"}</p>
         </div>
       ),
@@ -276,6 +277,7 @@ export default function PaymentsPage({ agentId }: { agentId?: string }) {
     Customer: row.customerName ?? "",
     Mobile: row.mobile ?? "",
     Vehicle: row.vehicleNumber ?? "",
+    "Vehicle name": row.vehicleName ?? "",
     Premium: row.documentAmount,
     "Customer paid": row.customerPaid,
     "Paid to portal": row.portalPaid,

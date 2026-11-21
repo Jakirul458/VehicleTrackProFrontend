@@ -101,6 +101,7 @@ export interface DocumentRecord {
 }
 
 export interface Insurance extends DocumentRecord {
+  vehicleName?: string;
   policyNumber?: string;
   insuranceCompany?: string;
   policyType?: "Comprehensive" | "Third Party" | "Own Damage";
@@ -134,6 +135,7 @@ export interface PaymentRecord {
   customerName?: string;
   mobile?: string;
   vehicleNumber?: string;
+  vehicleName?: string;
   paymentDate: string;
   documentAmount: number;
   customerPaid: number;
@@ -160,6 +162,7 @@ export interface ExpiryReminder {
   customerName?: string;
   mobile?: string;
   vehicleNumber?: string;
+  vehicleName?: string;
   expiryDate: string;
   daysLeft: number;
 }

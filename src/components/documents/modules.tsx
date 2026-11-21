@@ -9,6 +9,7 @@ export interface FieldDef {
   label: string;
   type: "text" | "date" | "number" | "select";
   max?: number;
+  maxLength?: number;
   options?: string[];
 }
 
@@ -72,6 +73,7 @@ export const MODULES: Record<ModuleDef["key"], ModuleDef> = {
       { key: "customerName", header: "Name" },
       { key: "mobile", header: "Mobile" },
       { key: "vehicleNumber", header: "RC no." },
+      { key: "vehicleName", header: "Vehicle name" },
       { key: "policyNumber", header: "Policy no." },
       { key: "insuranceCompany", header: "Company" },
       { key: "policyType", header: "Type" },
@@ -111,6 +113,7 @@ export const MODULES: Record<ModuleDef["key"], ModuleDef> = {
     ],
     fields: [
       ...customerFields,
+      { name: "vehicleName", label: "Vehicle name", type: "text", maxLength: 1000 },
       { name: "policyNumber", label: "Policy no.", type: "text" },
       { name: "insuranceCompany", label: "Company", type: "text" },
       {
