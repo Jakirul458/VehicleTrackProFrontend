@@ -182,9 +182,7 @@ function reminderMessage(
     row["customerName"] || (isEnglish ? "Customer" : isHindi ? "ग्राहक" : "গ্রাহক"),
   );
   const vehicle = String(
-    row["vehicleName"] ||
-      row["vehicleNumber"] ||
-      (isEnglish ? "your vehicle" : isHindi ? "आपका वाहन" : "আপনার গাড়ি"),
+    row["vehicleNumber"] || (isEnglish ? "your vehicle" : isHindi ? "आपका वाहन" : "আপনার গাড়ি"),
   );
   const expiry = row["expiryDate"]
     ? new Intl.DateTimeFormat(isEnglish ? "en-GB" : isHindi ? "hi-IN" : "bn-BD", {

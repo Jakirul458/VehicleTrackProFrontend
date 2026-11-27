@@ -68,8 +68,8 @@ function makeMessage(
           : "Customer"
       : row.customerName;
   const vehicle =
-    row.vehicleName ||
     row.vehicleNumber ||
+    row.vehicleName ||
     (isBengali ? "আপনার গাড়ি" : isHindi ? "आपका वाहन" : "your vehicle");
   const expiry =
     isBengali || isHindi
@@ -93,7 +93,7 @@ function makeMessage(
     if (isBengali) {
       return `⚠️ INSURANCE RENEWAL ALERT
 
-নমস্কার ${customer}! 🙏
+নমস্কার ${customer}! 
 
 আপনার গাড়ি ${vehicle}-এর ইনস্যুরেন্সের মেয়াদ ${expiry} তারিখে শেষ হচ্ছে। জরিমানা ও আইনি সমস্যা এড়াতে মেয়াদ শেষ হওয়ার আগেই সাশ্রয়ী মূল্যে রিনিউ করুন।
 
@@ -102,7 +102,7 @@ ${signature}`;
     if (isHindi) {
       return `⚠️ बीमा नवीनीकरण सूचना
 
-नमस्ते ${customer}! 🙏
+नमस्ते ${customer}! 
 
 आपके वाहन ${vehicle} का बीमा ${expiry} को समाप्त हो रहा है। जुर्माने और कानूनी परेशानियों से बचने के लिए समय-सीमा से पहले नवीनीकरण कराएं।
 
@@ -121,7 +121,7 @@ ${signature}`;
     if (isBengali) {
       return `⚠️ TAX RENEWAL ALERT
 
-নমস্কার ${customer}! 🙏
+নমস্কার ${customer}! 
 
 আপনার গাড়ি ${vehicle}-এর রোড ট্যাক্স জমা দেওয়ার মেয়াদ ${expiry} তারিখে শেষ হচ্ছে। জরিমানা ও আইনি সমস্যা এড়াতে মেয়াদ শেষ হওয়ার আগেই সাশ্রয়ী মূল্যে রোড ট্যাক্স জমা করুন।
 
@@ -130,7 +130,7 @@ ${signature}`;
     if (isHindi) {
       return `⚠️ रोड टैक्स सूचना
 
-नमस्ते ${customer}! 🙏
+नमस्ते ${customer}! 
 
 आपके वाहन ${vehicle} का रोड टैक्स ${expiry} तक जमा करना है। जुर्माने और कानूनी परेशानियों से बचने के लिए समय पर भुगतान करें।
 
@@ -148,7 +148,7 @@ ${signature}`;
   if (isBengali) {
     return `⚠️ PUC RENEWAL ALERT
 
-নমস্কার ${customer}! 🙏
+নমস্কার ${customer}! 
 
 আপনার গাড়ি ${vehicle}-এর PUC সার্টিফিকেটের মেয়াদ ${expiry} তারিখে শেষ হচ্ছে। জরিমানা ও আইনি সমস্যা এড়াতে মেয়াদ শেষ হওয়ার আগেই সাশ্রয়ী মূল্যে PUC রিনিউ করুন।
 
@@ -157,7 +157,7 @@ ${signature}`;
   if (isHindi) {
     return `⚠️ PUC नवीनीकरण सूचना
 
-नमस्ते ${customer}! 🙏
+नमस्ते ${customer}! 
 
 आपके वाहन ${vehicle} का PUC प्रमाणपत्र ${expiry} को समाप्त हो रहा है। जुर्माने और कानूनी परेशानियों से बचने के लिए समय-सीमा से पहले नवीनीकरण कराएं।
 
